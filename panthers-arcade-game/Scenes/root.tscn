@@ -2,11 +2,34 @@
 
 [ext_resource type="Script" uid="uid://dcwxsifoigm2u" path="res://Scripts/root.gd" id="1_8pvmw"]
 [ext_resource type="PackedScene" uid="uid://dr1m4ug3cribv" path="res://Scenes/title_screen.tscn" id="2_vnucn"]
+[ext_resource type="Shader" uid="uid://cdfja34ogp4j" path="res://Z - Other files/root.gdshader" id="3_vnucn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7i0x0"]
+shader = ExtResource("3_vnucn")
+shader_parameter/resolution = Vector2(1080, 1920)
+shader_parameter/scan_line_amount = 0.10000000475
+shader_parameter/warp_amount = 0.0050000002375
+shader_parameter/vignette_amount = 0.250000011875
+shader_parameter/vignette_intensity = 0.10000000475
+shader_parameter/grille_amount = 0.05
+shader_parameter/brightness_boost = 1.2
 
 [node name="Root" type="Node" unique_id=1464009976 groups=["root"]]
 script = ExtResource("1_8pvmw")
 
-[node name="TitleScreen" parent="." unique_id=1574181918 instance=ExtResource("2_vnucn")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=809100473]
+layer = 10
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1541870665]
+material = SubResource("ShaderMaterial_7i0x0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="ActiveScene" type="Node" parent="." unique_id=1750793934]
 
 [node name="TitleScreen" parent="ActiveScene" unique_id=1574181918 instance=ExtResource("2_vnucn")]
