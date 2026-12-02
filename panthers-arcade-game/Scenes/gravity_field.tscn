@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bttyo63te11o6"]
+
+[ext_resource type="Texture2D" uid="uid://bo433xuvinwov" path="res://Assets/Sprites/gravity_field.png" id="1_lg0jo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7i0x0"]
+radius = 450.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b0sw"]
+atlas = ExtResource("1_lg0jo")
+region = Rect2(0, 0, 896, 896)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cymao"]
+atlas = ExtResource("1_lg0jo")
+region = Rect2(896, 0, 896, 896)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vrl0"]
+atlas = ExtResource("1_lg0jo")
+region = Rect2(0, 896, 896, 896)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfita"]
+atlas = ExtResource("1_lg0jo")
+region = Rect2(896, 896, 896, 896)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7i0x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4b0sw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cymao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vrl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfita")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="GravityField" type="Area2D" unique_id=549890509]
+collision_layer = 0
+collision_mask = 2
+gravity_space_override = 3
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+gravity = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801871191]
+shape = SubResource("CircleShape2D_7i0x0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1128474516]
+sprite_frames = SubResource("SpriteFrames_7i0x0")
+autoplay = "default"

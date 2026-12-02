@@ -65,13 +65,21 @@ func _spawn_wave() -> void:
 
 	var melee_scene = load("res://Scenes/melee_enemy.tscn")
 	var ranged_scene = load("res://Scenes/ranged_enemy.tscn")
+	var gravity_tower_scene = load("res://Scenes/gravity_tower.tscn")
 
 	for i in enemy_count:
 		var enemy_scene: PackedScene
 		if Enemy._current_wave <= 2:
 			enemy_scene = melee_scene
 		else:
-			enemy_scene = melee_scene if randf() > 0.5 else ranged_scene
+			var random = randf()
+			if random > 0.9:
+				enemy_scene = gravity_tower_scene
+			elif random > (0.9/2):
+				enemy_scene = melee_scene
+			else:
+				enemy_scene = ranged_scene
+			#enemy_scene = melee_scene if randf() > 0.5 else ranged_scene
 
 		var enemy = enemy_scene.instantiate()
 		var spawn_x = randf_range(Enemy.WAVE_SPAWN_X_MIN, Enemy.WAVE_SPAWN_X_MAX)

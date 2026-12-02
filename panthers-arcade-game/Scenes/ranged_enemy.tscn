@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://xcg3ukav2yrf"]
 
 [ext_resource type="Script" uid="uid://dtqpywbgic72b" path="res://Scripts/ranged_enemy.gd" id="1_ranged"]
-[ext_resource type="Texture2D" uid="uid://djcsvif1w21lw" path="res://Assets/Sprites/newrangenormal.png" id="6_newrange_idle"]
-[ext_resource type="Texture2D" uid="uid://bk1h7p84yjyfr" path="res://Assets/Sprites/newrangedattack.png" id="7_newrange_attack"]
 [ext_resource type="PackedScene" uid="uid://drpircda8rv5b" path="res://Scenes/enemy_projectile.tscn" id="3_projectile"]
 [ext_resource type="AudioStream" uid="uid://p6dno31dt4tw" path="res://Assets/Sounds/Projectile Sound.tres" id="5_f5pa5"]
+[ext_resource type="Texture2D" uid="uid://djcsvif1w21lw" path="res://Assets/Sprites/newrangenormal.png" id="6_newrange_idle"]
+[ext_resource type="Texture2D" uid="uid://bk1h7p84yjyfr" path="res://Assets/Sprites/newrangedattack.png" id="7_newrange_attack"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_atk1"]
 atlas = ExtResource("7_newrange_attack")
@@ -25,10 +25,6 @@ region = Rect2(160, 160, 160, 160)
 [sub_resource type="AtlasTexture" id="AtlasTexture_atk5"]
 atlas = ExtResource("7_newrange_attack")
 region = Rect2(0, 320, 160, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle1"]
-atlas = ExtResource("6_newrange_idle")
-region = Rect2(0, 0, 160, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle2"]
 atlas = ExtResource("6_newrange_idle")
@@ -64,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_atk5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -81,7 +77,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_idle5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]

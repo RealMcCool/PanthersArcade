@@ -241,9 +241,10 @@ func _on_hurt_sprite_timer_timeout() -> void:
 func movement_inputs(_delta: float) -> void:
 	var movement_vector = Input.get_vector("left", "right", "up", "down").normalized()
 	velocity = movement_vector * speed
+	velocity += self.get_gravity()
 	move_and_slide()
-	if velocity.length() > 0:
-		rotation = velocity.angle() + PI/2
+	if movement_vector.length() > 0:
+		rotation = movement_vector.angle() + PI/2
 		player_sprite.animation = "walk"
 	else:
 		player_sprite.animation = "idle"

@@ -123,6 +123,10 @@ down={
 2d_physics/layer_4="player attacks"
 2d_physics/layer_5="enemy attacks"
 
+[physics]
+
+2d/default_gravity=0.0
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
