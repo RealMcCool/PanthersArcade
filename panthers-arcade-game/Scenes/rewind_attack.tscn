@@ -1,46 +1,46 @@
 [gd_scene format=3 uid="uid://danvchce28jln"]
 
 [ext_resource type="Script" uid="uid://cadbcws2let3c" path="res://Scripts/rewind_attack.gd" id="1_s4sno"]
-[ext_resource type="Texture2D" uid="uid://dplosqqo82k3f" path="res://Assets/Sprites/rewindbubble_spritesheet.png" id="2_rewind_sprite"]
+[ext_resource type="Texture2D" uid="uid://boewnh1adgya8" path="res://Assets/Sprites/rewindbubble_spritesheet.png" id="2_rewind_sprite"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2e2wj"]
-radius = 82.0
+radius = 96.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2108x"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(0, 0, 128, 128)
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uttt3"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(128, 0, 128, 128)
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sk1gm"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ef6ip"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(384, 0, 128, 128)
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_euypr"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(512, 0, 128, 128)
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5jfls"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(640, 0, 128, 128)
+region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iybj3"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(768, 0, 128, 128)
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pcie1"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(896, 0, 128, 128)
+region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wog32"]
 atlas = ExtResource("2_rewind_sprite")
-region = Rect2(1024, 0, 128, 128)
+region = Rect2(256, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rewind"]
 animations = [{
@@ -72,7 +72,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wog32")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 16.0
 }]
@@ -86,6 +86,7 @@ script = ExtResource("1_s4sno")
 shape = SubResource("CircleShape2D_2e2wj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1505013446]
+scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_rewind")
 autoplay = "default"
 frame = 8

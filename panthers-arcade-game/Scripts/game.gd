@@ -66,22 +66,49 @@ func _spawn_wave() -> void:
 	var melee_scene = load("res://Scenes/melee_enemy.tscn")
 	var ranged_scene = load("res://Scenes/ranged_enemy.tscn")
 	var gravity_tower_scene = load("res://Scenes/gravity_tower.tscn")
-
+	
+	
+	var enemy_array : Array[PackedScene] = []
+	var max_gravity_towers := 2
+	
 	for i in enemy_count:
 		var enemy_scene: PackedScene
+		
 		if Enemy._current_wave <= 2:
 			enemy_scene = melee_scene
 		else:
-			var random = randf()
-			if random > 0.9:
-				enemy_scene = gravity_tower_scene
-			elif random > (0.9/2):
-				enemy_scene = melee_scene
-			else:
-				enemy_scene = ranged_scene
+			enemy_scene = melee_scene if randf() > 0.5 else ranged_scene
+			#@warning_ignore("integer_division")
+		#elif Enemy._current_wave / Enemy.WAVE_MINI_BOSS_EVERY <= 0:
 			#enemy_scene = melee_scene if randf() > 0.5 else ranged_scene
-
-		var enemy = enemy_scene.instantiate()
+		
+		#else:
+			#var random = randf()
+			#if random > 0.9:
+				#enemy_scene = gravity_tower_scene
+			#elif random > (0.9/2):
+				#enemy_scene = melee_scene
+			#else:
+				#enemy_scene = ranged_scene
+		enemy_array.append(enemy_scene)
+	@warning_ignore("integer_division")
+	var num_bosses_fought = (Enemy._current_wave-1) / Enemy.WAVE_MINI_BOSS_EVERY
+	if Enemy._current_wave == Enemy.WAVE_MINI_BOSS_EVERY+1:
+		max_gravity_towers = 0
+		enemy_array[0] = gravity_tower_scene
+	elif num_bosses_fought < 1:
+		max_gravity_towers = 0
+	elif num_bosses_fought > 0 and num_bosses_fought < 2:
+		max_gravity_towers = 1
+	else:
+		max_gravity_towers = 2
+	for i in max_gravity_towers:
+		enemy_array[i] = gravity_tower_scene if randf() < 0.5 else enemy_array[i]
+		
+		
+	
+	for i in enemy_array:
+		var enemy = i.instantiate()
 		var spawn_x = randf_range(Enemy.WAVE_SPAWN_X_MIN, Enemy.WAVE_SPAWN_X_MAX)
 		enemy.position = Vector2(spawn_x, spawn_y + randf_range(-30.0, 30.0))
 		_connect_enemy_signals(enemy)

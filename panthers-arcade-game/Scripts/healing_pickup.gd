@@ -22,8 +22,16 @@ func pause(pausing:=true) -> void:
 			for i in get_overlapping_bodies():
 				_on_body_entered(i)
 
-
+var velocity := 0.0
+var acceleration := 2.5
 func _physics_process(delta: float) -> void:
 	if not paused:
 		self.rotation = 0.5*sin((Time.get_ticks_msec() - pause_time_accumulated) / (2*PI*100))
+
+		var player := get_tree().get_first_node_in_group("player")
+		var direction : Vector2 = (player.position - self.position).normalized()
+		velocity += acceleration
+		position += delta*velocity*direction
+		#var velocity = position.lerp(player.position,0.5)
+		#position += velocity*delta
 	pass

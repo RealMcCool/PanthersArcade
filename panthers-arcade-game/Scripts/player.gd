@@ -21,6 +21,7 @@ var rewind_data : Dictionary[String, Array] = {"position":[],"animation":[],"ani
 var rewind_on_cooldown := false
 var rewinding := false
 var attack_positions : Array[Vector2]
+var visible_attack_spacing := 20
 
 var is_invincible := false  # i-frames after taking damage
 
@@ -122,7 +123,7 @@ func rewind() -> void:
  # INFO: Function which spawns all the attacks from rewinding, then clears the attack_positions array
 func rewind_attacks() -> void:
 	for i in range(0, attack_positions.size()):
-		if i % 15 == 0:
+		if i % visible_attack_spacing == 0:
 			spawn_attack(attack_positions[i])
 		else:
 			spawn_attack(attack_positions[i], true)

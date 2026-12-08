@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://51sx2wgv08oa" path="res://Scripts/gravity_tower.gd" id="1_a1qb1"]
 [ext_resource type="Texture2D" uid="uid://cdj6kwaw13vu1" path="res://Assets/Sprites/gravity_tower_idle.png" id="2_c5r5d"]
 [ext_resource type="PackedScene" uid="uid://bttyo63te11o6" path="res://Scenes/gravity_field.tscn" id="5_a1qb1"]
+[ext_resource type="Script" uid="uid://bjbmqy8ei2vx6" path="res://Scripts/gravity_field.gd" id="5_a7iir"]
 [ext_resource type="AudioStream" uid="uid://p6dno31dt4tw" path="res://Assets/Sounds/Projectile Sound.tres" id="5_snf2t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a1qb1"]
@@ -47,8 +48,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ranged"]
-size = Vector2(96, 96)
+[sub_resource type="CircleShape2D" id="CircleShape2D_lg0jo"]
+radius = 40.0
 
 [node name="RangedEnemy" type="Area2D" unique_id=1792074240]
 collision_layer = 4
@@ -63,7 +64,7 @@ frame_progress = 0.6525355
 flip_v = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1031176663]
-shape = SubResource("RectangleShape2D_ranged")
+shape = SubResource("CircleShape2D_lg0jo")
 
 [node name="AttackCooldownTimer" type="Timer" parent="." unique_id=485404331]
 one_shot = true
@@ -72,5 +73,6 @@ one_shot = true
 stream = ExtResource("5_snf2t")
 
 [node name="GravityField" parent="." unique_id=549890509 instance=ExtResource("5_a1qb1")]
+script = ExtResource("5_a7iir")
 
 [connection signal="timeout" from="AttackCooldownTimer" to="." method="_on_attack_cooldown_timeout"]
