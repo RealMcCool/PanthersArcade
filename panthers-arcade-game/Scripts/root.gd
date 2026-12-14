@@ -12,6 +12,21 @@ func switch_scene(new_scene: String) -> void:
 	$ActiveScene.add_child(new_scene_node)
 
 
+var settings : GameSettings
+
+
+func _ready() -> void:
+	settings = load("res://Z - Other files/Settings Presets/normal_settings.tres")
+	
+
+
+func set_settings() -> void:
+	Enemy.WAVE_INITIAL_ENEMY_COUNT = settings.first_wave_enemy_count
+	Enemy.WAVE_MAX_ENEMY_COUNT = settings.max_enemy_count
+	Enemy.WAVE_MINI_BOSS_EVERY = settings.mini_boss_every
+	Enemy.speed_multiplier = settings.enemy_speed_multiplier
+
+
 #region Save and Load
 
 #save_score() is called when the player dies and the game is over
@@ -19,6 +34,7 @@ func switch_scene(new_scene: String) -> void:
 
 @export_global_dir var save_data_path := "user://save_data.tres"
 @export var save_data : SaveData
+
 
 func save_score() -> void:
 	ResourceSaver.save(save_data, save_data_path)

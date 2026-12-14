@@ -37,6 +37,8 @@ var score := 0:
 
  # INFO: Function run only once when the game starts running
 func _ready() -> void:
+	root.set_settings()
+	#player.speed *= root.settings.player_speed_multiplier
 	lives = default_lives
 	score = 0
 	root.load_scores()
@@ -48,6 +50,7 @@ func _ready() -> void:
 		enemy.position = Vector2(randf_range(Enemy.WAVE_SPAWN_X_MIN, Enemy.WAVE_SPAWN_X_MAX), -80.0)
 		_connect_enemy_signals(enemy)
 		$Enemies.add_child(enemy)
+
 
 
 #region Enemies
@@ -91,9 +94,14 @@ func _spawn_wave() -> void:
 			#else:
 				#enemy_scene = ranged_scene
 		enemy_array.append(enemy_scene)
+		
+	var mini_boss_every = Enemy.WAVE_MINI_BOSS_EVERY
+	if mini_boss_every == 0:
+		mini_boss_every = 5
+	
 	@warning_ignore("integer_division")
-	var num_bosses_fought = (Enemy._current_wave-1) / Enemy.WAVE_MINI_BOSS_EVERY
-	if Enemy._current_wave == Enemy.WAVE_MINI_BOSS_EVERY+1:
+	var num_bosses_fought = (Enemy._current_wave-1) / mini_boss_every
+	if Enemy._current_wave == mini_boss_every+1:
 		max_gravity_towers = 0
 		enemy_array[0] = gravity_tower_scene
 	elif num_bosses_fought < 1:

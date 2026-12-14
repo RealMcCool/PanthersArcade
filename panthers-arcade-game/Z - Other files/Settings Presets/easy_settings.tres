@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameSettings" format=3 uid="uid://dhit7c7yn366k"]
+
+[ext_resource type="Script" uid="uid://bjd7lv8w0gjuc" path="res://Scripts/game_settings.gd" id="1_bntsw"]
+
+[resource]
+script = ExtResource("1_bntsw")
+first_wave_enemy_count = 1
+max_enemy_count = 6
+mini_boss_every = 6
+player_speed_multiplier = 1.2
+enemy_speed_multiplier = 0.8
+rewind_length_increment_multiplier = 0.25
+metadata/_custom_type_script = "uid://bjd7lv8w0gjuc"

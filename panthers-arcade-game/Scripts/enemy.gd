@@ -33,13 +33,14 @@ var is_dead := false
 
 static var _current_wave := 0
 
-const WAVE_INITIAL_ENEMY_COUNT := 2  # enemies in the first wave
-const WAVE_MAX_ENEMY_COUNT := 7  # cap on enemies per wave
-const WAVE_MINI_BOSS_EVERY := 5  # a mini boss spawns every X waves
 const WAVE_SPAWN_X_MIN := 80.0
 const WAVE_SPAWN_X_MAX := 1000.0
 const WAVE_SPAWN_Y_OFFSET := -80.0  # pixels above the visible screen top
 
+static var WAVE_INITIAL_ENEMY_COUNT := 2  # enemies in the first wave
+static var WAVE_MAX_ENEMY_COUNT := 7  # cap on enemies per wave
+static var WAVE_MINI_BOSS_EVERY := 5  # a mini boss spawns every X waves
+static var speed_multiplier := 1.0
 
 static func reset_wave_state() -> void:
 	_current_wave = 0
@@ -49,7 +50,7 @@ static func reset_wave_state() -> void:
 
 
 func _ready() -> void:
-	move_speed = minf(150.0 + 5.0 * _current_wave, 350.0)
+	move_speed = minf(150.0 + 5.0 * _current_wave, 350.0) * speed_multiplier
 	current_health = max_health
 	player = get_tree().get_first_node_in_group("player")
 	area_entered.connect(_on_area_entered)

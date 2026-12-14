@@ -32,6 +32,7 @@ func _ready() -> void:
 	death_sprite_texture = preload("res://Assets/Sprites/enemy_death_spritesheet.png")
 	death_frame_size = 128
 	super._ready()
+	horizontal_speed *= Enemy.speed_multiplier
 	max_health = 300.0
 	current_health = max_health
 	score_value = 100
@@ -337,9 +338,13 @@ func die() -> void:
 		i.queue_free()
 	var powerup_var
 	if get_tree().get_first_node_in_group("game").boss_number % 3 == 0:
-		powerup_var = healing_pickup_scene.instantiate()
+		if get_tree().get_first_node_in_group("root").settings.spawn_healing:
+			powerup_var = healing_pickup_scene.instantiate()
+			powerup_var.global_position = self.global_position
+			get_tree().get_first_node_in_group("game").call_deferred("add_child", powerup_var)
 	else:
-		powerup_var = powerup_scene.instantiate()
-	powerup_var.global_position = self.global_position
-	get_tree().get_first_node_in_group("game").call_deferred("add_child", powerup_var)
+		if get_tree().get_first_node_in_group("root").settings.spawn_powerups:
+			powerup_var = powerup_scene.instantiate()
+			powerup_var.global_position = self.global_position
+			get_tree().get_first_node_in_group("game").call_deferred("add_child", powerup_var)
 	super.die()

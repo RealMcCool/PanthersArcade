@@ -43,14 +43,20 @@ var is_invincible := false  # i-frames after taking damage
 var attack_scene := preload("res://Scenes/rewind_attack.tscn")
 var projection_scene := preload("res://Scenes/player_projection.tscn")
 
+var speed_multiplier := 1.0
 
  # INFO: Function run when the game starts
 func _ready() -> void:
 	add_to_group("player")
+	var root : Root = get_tree().get_first_node_in_group("root")
+	speed_multiplier = root.settings.player_speed_multiplier
+	#speed *= speed_multiplier
 	# calculate max rewind length based on physics ticks
 	max_max_rewind_length = max_rewind_length_in_seconds * Engine.physics_ticks_per_second * rewind_speed
-	max_rewind_length = max_max_rewind_length/8 * 5
-	rewind_length_increment = max_max_rewind_length/8
+	#max_rewind_length = max_max_rewind_length * root.settings.rewind_length_increment_multiplier * 5
+	#rewind_length_increment = max_max_rewind_length * root.settings.rewind_length_increment_multiplier
+	max_rewind_length = max_max_rewind_length/8 * 5 * root.settings.rewind_length_multiplier
+	rewind_length_increment = max_max_rewind_length/8 * root.settings.rewind_length_multiplier
 
 
  # INFO: Function run every frame/tick
@@ -123,7 +129,7 @@ func rewind() -> void:
  # INFO: Function which spawns all the attacks from rewinding, then clears the attack_positions array
 func rewind_attacks() -> void:
 	for i in range(0, attack_positions.size()):
-		if i % visible_attack_spacing == 0:
+		if i % int(visible_attack_spacing / speed_multiplier) == 0:
 			spawn_attack(attack_positions[i])
 		else:
 			spawn_attack(attack_positions[i], true)
@@ -141,7 +147,7 @@ func spawn_attack(attack_position:Vector2, hiding:=false, _size := 1.0) -> void:
 # INFO: Spawns a trail of projections from the player along the path of rewinding
 func spawn_projection_trail() -> void:
 	for i in rewind_data_length():
-		if i % 10 == 0:
+		if i % int(10 / speed_multiplier) == 0:
 			spawn_projection(i)
 
 
@@ -241,7 +247,7 @@ func _on_hurt_sprite_timer_timeout() -> void:
  # INFO: Function for left, right, up, and down movement
 func movement_inputs(_delta: float) -> void:
 	var movement_vector = Input.get_vector("left", "right", "up", "down").normalized()
-	velocity = movement_vector * speed
+	velocity = movement_vector * speed * speed_multiplier
 	velocity += self.get_gravity()
 	move_and_slide()
 	if movement_vector.length() > 0:
