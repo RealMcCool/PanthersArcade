@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://bags7q5ch4deh"]
+
+[ext_resource type="Script" uid="uid://cm011rbuu2c1v" path="res://Scripts/settings_menu.gd" id="1_icv2g"]
+[ext_resource type="PackedScene" uid="uid://chibu725a4ojf" path="res://Scenes/settings_label_helper.tscn" id="2_8ef0u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7i0x0"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_icv2g"]
+font_size = 32
+
+[node name="SettingsMenu" type="Control" unique_id=327861055]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_icv2g")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2139855009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.6156863, 0.2901961, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=877688493]
+custom_maximum_size = Vector2(600, 1440)
+layout_mode = 0
+offset_left = 240.0
+offset_top = 240.0
+offset_right = 840.0
+offset_bottom = 1680.0
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2011453341]
+layout_mode = 2
+text = "DIFFICULTY OPTIONS"
+label_settings = SubResource("LabelSettings_7i0x0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsLabel" type="Label" parent="VBoxContainer" unique_id=365424169]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings description"
+label_settings = SubResource("LabelSettings_icv2g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionPresets" type="HBoxContainer" parent="VBoxContainer" unique_id=1781506125]
+layout_mode = 2
+alignment = 1
+
+[node name="Easy" type="Button" parent="VBoxContainer/OptionPresets" unique_id=390700597]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Easy"
+
+[node name="SettingsLabelHelper" parent="VBoxContainer/OptionPresets/Easy" unique_id=1967931344 instance=ExtResource("2_8ef0u")]
+dictionary_key = "EasyPreset"
+
+[node name="Normal" type="Button" parent="VBoxContainer/OptionPresets" unique_id=2137934646]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Normal"
+
+[node name="SettingsLabelHelper" parent="VBoxContainer/OptionPresets/Normal" unique_id=514722159 instance=ExtResource("2_8ef0u")]
+dictionary_key = "NormalPreset"
+
+[node name="Hard" type="Button" parent="VBoxContainer/OptionPresets" unique_id=1607376160]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Hard
+"
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionPresets/Hard" unique_id=558220770 instance=ExtResource("2_8ef0u")]
+dictionary_key = "HardPreset"
+
+[node name="OptionBox" type="HBoxContainer" parent="VBoxContainer" unique_id=245209894]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerSpeedMultiplier" type="HSlider" parent="VBoxContainer/OptionBox" unique_id=1505561988]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox/PlayerSpeedMultiplier" unique_id=1319200295 instance=ExtResource("2_8ef0u")]
+dictionary_key = "PlayerSpeedMultiplier"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox" unique_id=464265558]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionBox2" type="HBoxContainer" parent="VBoxContainer" unique_id=1480589700]
+layout_mode = 2
+alignment = 1
+
+[node name="EnemySpeedMultiplier" type="HSlider" parent="VBoxContainer/OptionBox2" unique_id=1523345224]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox2/EnemySpeedMultiplier" unique_id=253007133 instance=ExtResource("2_8ef0u")]
+dictionary_key = "EnemySpeedMultiplier"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox2" unique_id=756109136]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionBox3" type="HBoxContainer" parent="VBoxContainer" unique_id=1713257406]
+layout_mode = 2
+alignment = 1
+
+[node name="MiniBossEvery" type="HSlider" parent="VBoxContainer/OptionBox3" unique_id=1326389952]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+max_value = 10.0
+value = 5.0
+rounded = true
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox3/MiniBossEvery" unique_id=172426392 instance=ExtResource("2_8ef0u")]
+dictionary_key = "MiniBossEvery"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox3" unique_id=42033086]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionBox4" type="HBoxContainer" parent="VBoxContainer" unique_id=1236465822]
+layout_mode = 2
+alignment = 1
+
+[node name="FirstWaveEnemyCount" type="HSlider" parent="VBoxContainer/OptionBox4" unique_id=486532930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 2.0
+rounded = true
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox4/FirstWaveEnemyCount" unique_id=99659921 instance=ExtResource("2_8ef0u")]
+dictionary_key = "FirstWaveEnemyCount"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox4" unique_id=807713632]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionBox5" type="HBoxContainer" parent="VBoxContainer" unique_id=1304968753]
+layout_mode = 2
+alignment = 1
+
+[node name="MaxEnemyCount" type="HSlider" parent="VBoxContainer/OptionBox5" unique_id=214154371]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 7.0
+rounded = true
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox5/MaxEnemyCount" unique_id=1669954016 instance=ExtResource("2_8ef0u")]
+dictionary_key = "MaxEnemyCount"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox5" unique_id=39007104]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionBox6" type="HBoxContainer" parent="VBoxContainer" unique_id=1430187459]
+layout_mode = 2
+alignment = 1
+
+[node name="RewindLengthMultiplier" type="HSlider" parent="VBoxContainer/OptionBox6" unique_id=498002607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+min_value = 0.5
+max_value = 2.0
+step = 0.1
+value = 1.0
+scrollable = false
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/OptionBox6/RewindLengthMultiplier" unique_id=1396754348 instance=ExtResource("2_8ef0u")]
+dictionary_key = "RewindLengthMultiplier"
+
+[node name="Label" type="Label" parent="VBoxContainer/OptionBox6" unique_id=1816568444]
+custom_minimum_size = Vector2(96, 0)
+custom_maximum_size = Vector2(96, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpawnPowerups" type="CheckButton" parent="VBoxContainer" unique_id=237809687]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+button_pressed = true
+text = "Spawn Powerups
+"
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/SpawnPowerups" unique_id=132169193 instance=ExtResource("2_8ef0u")]
+dictionary_key = "SpawnPowerups"
+
+[node name="SpawnHealing" type="CheckButton" parent="VBoxContainer" unique_id=1782434804]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+button_pressed = true
+text = "Spawn Healing"
+
+[node name="SettingsLabelHelper2" parent="VBoxContainer/SpawnHealing" unique_id=587656136 instance=ExtResource("2_8ef0u")]
+dictionary_key = "SpawnHealing"
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=1595533064]
+visible = false
+layout_mode = 2
+current_tab = 0
+
+[node name="Enemies" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1170382578]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/TabContainer/Enemies" unique_id=75921297]
+layout_mode = 2
+
+[node name="Etc" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1684631400]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/TabContainer/Etc" unique_id=2104144174]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1812737280]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.04, 1, 0.322, 1)
+theme_override_colors/font_hover_color = Color(0, 0.969, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1697728694]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0.306, 1)
+theme_override_colors/font_hover_color = Color(0, 0.969, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "BACK"
+
+[connection signal="pressed" from="VBoxContainer/OptionPresets/Easy" to="." method="_on_easy_pressed"]
+[connection signal="pressed" from="VBoxContainer/OptionPresets/Normal" to="." method="_on_normal_pressed"]
+[connection signal="pressed" from="VBoxContainer/OptionPresets/Hard" to="." method="_on_hard_pressed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox/PlayerSpeedMultiplier" to="." method="_on_player_speed_multiplier_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox2/EnemySpeedMultiplier" to="." method="_on_enemy_speed_multiplier_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox3/MiniBossEvery" to="." method="_on_mini_boss_every_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox4/FirstWaveEnemyCount" to="." method="_on_first_wave_enemy_count_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox5/MaxEnemyCount" to="." method="_on_max_enemy_count_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/OptionBox6/RewindLengthMultiplier" to="." method="_on_rewind_length_multiplier_value_changed"]
+[connection signal="toggled" from="VBoxContainer/SpawnPowerups" to="." method="_on_spawn_powerups_toggled"]
+[connection signal="toggled" from="VBoxContainer/SpawnHealing" to="." method="_on_spawn_healing_toggled"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

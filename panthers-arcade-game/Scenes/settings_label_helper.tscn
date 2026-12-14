@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chibu725a4ojf"]
+
+[ext_resource type="Script" uid="uid://tcn8oypkb16" path="res://Scripts/settings_label_helper.gd" id="1_fvkmu"]
+
+[node name="SettingsLabelHelper" type="Node" unique_id=1967931344]
+script = ExtResource("1_fvkmu")
