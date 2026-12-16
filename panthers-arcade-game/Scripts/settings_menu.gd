@@ -43,24 +43,18 @@ func get_focused_node_key() -> String:
 	return ""
 
 
-#var current_preset := ""
 func display_preset_selection() -> void:
 	enable_all_preset_buttons()
 	if new_settings.is_equal_to(easy_preset):	
 		%Easy.disabled = true
-		#current_preset = "EasyPreset"
 	elif new_settings.is_equal_to(normal_preset): 
 		%Normal.disabled = true
-		#current_preset = "NormalPreset"
 	elif new_settings.is_equal_to(hard_preset):
 		%Hard.disabled = true
-		#current_preset = "HardPreset"
 	elif new_settings.is_equal_to(trivial_preset):
 		%Trivial.disabled = true
-		#current_preset = "TrivialPreset"
 	elif new_settings.is_equal_to(impossible_preset):
 		%Impossible.disabled = true
-		#current_preset = "ImpossiblePreset"
 
 
 func enable_all_preset_buttons() -> void:
@@ -103,28 +97,12 @@ func set_sliders_to_settings_preset(settings_preset : GameSettings) -> void:
 
 
 func set_sliders_to_root_settings() -> void:
-	#%PlayerSpeedMultiplier.value = root.settings.player_speed_multiplier
-	#%EnemySpeedMultiplier.value = root.settings.enemy_speed_multiplier
-	#%MiniBossEvery.value = root.settings.mini_boss_every
-	#%FirstWaveEnemyCount.value = root.settings.first_wave_enemy_count
-	#%MaxEnemyCount.value = root.settings.max_enemy_count
-	#%SpawnPowerups.button_pressed = root.settings.spawn_powerups
-	#%SpawnHealing.button_pressed = root.settings.spawn_healing
 	set_sliders_to_settings_preset(root.settings)
 
 
 func set_sliders_to_new_settings() -> void:
-	#%PlayerSpeedMultiplier.value = new_settings.player_speed_multiplier
-	#%EnemySpeedMultiplier.value = new_settings.enemy_speed_multiplier
-	#%MiniBossEvery.value = new_settings.mini_boss_every
-	#%FirstWaveEnemyCount.value = new_settings.first_wave_enemy_count
-	#%MaxEnemyCount.value = new_settings.max_enemy_count
-	#%SpawnPowerups.button_pressed = new_settings.spawn_powerups
-	#%SpawnHealing.button_pressed = new_settings.spawn_healing
 	set_sliders_to_settings_preset(new_settings)
 
-
-#NEXT: FINISH MENU BY MAKING IT SWITCH BETWEEN MENUS (no new logic needed to make sure settings change)
 
 func load_new_settings() -> void:
 	root.settings = new_settings
