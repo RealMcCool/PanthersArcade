@@ -9,5 +9,6 @@ max_enemy_count = 10
 mini_boss_every = 3
 player_speed_multiplier = 0.8
 enemy_speed_multiplier = 1.2
+rewind_length_multiplier = 0.9
 spawn_healing = false
 metadata/_custom_type_script = "uid://bjd7lv8w0gjuc"

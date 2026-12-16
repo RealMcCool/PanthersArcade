@@ -12,4 +12,4 @@ func _on_play_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	ButtonSounds.play()
-	get_tree().get_first_node_in_group("root").switch_scene("res://Scenes/title_screen.tscn")
+	get_tree().get_first_node_in_group("root").switch_scene("res://Scenes/settings_menu.tscn")

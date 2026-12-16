@@ -86,6 +86,24 @@ func _spawn_wave() -> void:
 	var mini_boss_every = Enemy.WAVE_MINI_BOSS_EVERY
 	if mini_boss_every == 0:
 		mini_boss_every = 5
+		
+		
+		@warning_ignore("integer_division")
+		var hypothetical_bosses_fought = (Enemy._current_wave-1) / mini_boss_every
+		if (Enemy._current_wave - 1) % mini_boss_every == 0:
+			if (hypothetical_bosses_fought) % 3 == 0:
+				if root.settings.spawn_healing:
+					var healing_pickup_scene = load("res://Scenes/healing_pickup.tscn")
+					var powerup_var = healing_pickup_scene.instantiate()
+					powerup_var.global_position = $Marker2D.global_position
+					call_deferred("add_child", powerup_var)
+			else:
+				if root.settings.spawn_powerups:
+					var powerup_scene = load("res://Scenes/powerup.tscn")
+					var powerup_var = powerup_scene.instantiate()
+					powerup_var.global_position = $Marker2D.global_position
+					call_deferred("add_child", powerup_var)
+	
 	
 	@warning_ignore("integer_division")
 	var num_bosses_fought = (Enemy._current_wave-1) / mini_boss_every
@@ -117,6 +135,7 @@ func _spawn_wave() -> void:
 		boss.position = Vector2((Enemy.WAVE_SPAWN_X_MIN + Enemy.WAVE_SPAWN_X_MAX) / 2.0, spawn_y - 50.0)
 		_connect_enemy_signals(boss)
 		$Enemies.call_deferred("add_child", boss)
+	
 	
 	player.start_invincibility(true)
 

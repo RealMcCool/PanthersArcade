@@ -296,13 +296,16 @@ text = "00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Spacer8" type="Control" parent="VBoxContainer" unique_id=1556085441]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
 [node name="SpawnPowerups" type="CheckButton" parent="VBoxContainer" unique_id=237809687]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 button_pressed = true
-text = "Spawn Powerups
-"
+text = " Spawn Powerups"
 
 [node name="SettingsLabelHelper2" parent="VBoxContainer/SpawnPowerups" unique_id=132169193 instance=ExtResource("2_8ef0u")]
 dictionary_key = "SpawnPowerups"
@@ -316,13 +319,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 button_pressed = true
-text = "Spawn Healing"
+text = " Spawn Healing"
 
 [node name="SettingsLabelHelper2" parent="VBoxContainer/SpawnHealing" unique_id=587656136 instance=ExtResource("2_8ef0u")]
 dictionary_key = "SpawnHealing"
 
 [node name="Spacer4" type="Control" parent="VBoxContainer" unique_id=1256135746]
-custom_minimum_size = Vector2(0, 210)
+custom_minimum_size = Vector2(0, 178)
 layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1812737280]

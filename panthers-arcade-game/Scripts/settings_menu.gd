@@ -96,6 +96,7 @@ func set_sliders_to_settings_preset(settings_preset : GameSettings) -> void:
 	%MiniBossEvery.value = settings_preset.mini_boss_every
 	%FirstWaveEnemyCount.value = settings_preset.first_wave_enemy_count
 	%MaxEnemyCount.value = settings_preset.max_enemy_count
+	%RewindLengthMultiplier.value = settings_preset.rewind_length_multiplier
 	%SpawnPowerups.button_pressed = settings_preset.spawn_powerups
 	%SpawnHealing.button_pressed = settings_preset.spawn_healing
 
@@ -132,7 +133,7 @@ func load_new_settings() -> void:
 func _on_play_button_pressed() -> void:
 	ButtonSounds.play()
 	load_new_settings()
-	get_tree().get_first_node_in_group("root").switch_scene("res://Scenes/game.tscn")
+	get_tree().get_first_node_in_group("root").switch_scene("res://Scenes/instruction_screen.tscn")
 
 
 func _on_quit_button_pressed() -> void:

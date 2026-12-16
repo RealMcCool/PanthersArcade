@@ -87,5 +87,8 @@ stream = ExtResource("10_ldgsr")
 stream = ExtResource("11_o5yvi")
 max_polyphony = 6
 
+[node name="Marker2D" type="Marker2D" parent="." unique_id=643182105]
+position = Vector2(540, 0)
+
 [connection signal="timeout" from="ScoreMultiplierTimer" to="." method="_on_score_multiplier_timer_timeout"]
 [connection signal="finished" from="Sounds/BackgroundMusic" to="." method="_on_background_music_finished"]

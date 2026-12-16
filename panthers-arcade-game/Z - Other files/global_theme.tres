@@ -6,35 +6,10 @@
 [ext_resource type="StyleBox" uid="uid://dg7i2sdvqx4iu" path="res://Z - Other files/ui/button_normal.tres" id="4_mexai"]
 [ext_resource type="StyleBox" uid="uid://cgb4simng2tn5" path="res://Z - Other files/ui/button_pressed.tres" id="5_rj7yr"]
 [ext_resource type="Texture2D" uid="uid://hpfctvifx8e5" path="res://Z - Other files/ui/slider_box_light.png" id="6_mexai"]
+[ext_resource type="Texture2D" uid="uid://brootkd6ynu7v" path="res://Z - Other files/ui/check_box_enabled.png" id="6_sqfb5"]
+[ext_resource type="Texture2D" uid="uid://d3yyum4tauwp6" path="res://Z - Other files/ui/check_box_disabled.png" id="7_01cbo"]
 [ext_resource type="Texture2D" uid="uid://dw6rdal3vaodh" path="res://Z - Other files/ui/slider_box_dark.png" id="7_rj7yr"]
 [ext_resource type="Texture2D" uid="uid://bw6dic7wu036s" path="res://Z - Other files/ui/slider_box.png" id="8_sqfb5"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mexai"]
-content_margin_left = 6.0
-content_margin_top = 4.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj7yr"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.75)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sqfb5"]
 content_margin_left = 6.0
@@ -42,19 +17,7 @@ content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_01cbo"]
-content_margin_left = 6.0
-content_margin_top = 4.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnq4e"]
-content_margin_left = 6.0
-content_margin_top = 4.0
-content_margin_right = 6.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ffn3s"]
 content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
@@ -149,12 +112,14 @@ Button/styles/focus = ExtResource("2_g368e")
 Button/styles/hover = ExtResource("3_l2hy2")
 Button/styles/normal = ExtResource("4_mexai")
 Button/styles/pressed = ExtResource("5_rj7yr")
-CheckButton/styles/disabled = SubResource("StyleBoxEmpty_mexai")
-CheckButton/styles/focus = SubResource("StyleBoxFlat_rj7yr")
-CheckButton/styles/hover = SubResource("StyleBoxEmpty_sqfb5")
-CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_01cbo")
-CheckButton/styles/normal = SubResource("StyleBoxEmpty_bnq4e")
-CheckButton/styles/pressed = SubResource("StyleBoxEmpty_ffn3s")
+CheckButton/icons/checked = ExtResource("6_sqfb5")
+CheckButton/icons/unchecked = ExtResource("7_01cbo")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_sqfb5")
+CheckButton/styles/focus = ExtResource("2_g368e")
+CheckButton/styles/hover = ExtResource("3_l2hy2")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_bnq4e")
+CheckButton/styles/normal = ExtResource("4_mexai")
+CheckButton/styles/pressed = ExtResource("5_rj7yr")
 HSlider/icons/grabber = ExtResource("6_mexai")
 HSlider/icons/grabber_disabled = ExtResource("7_rj7yr")
 HSlider/icons/grabber_highlight = ExtResource("8_sqfb5")
