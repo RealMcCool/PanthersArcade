@@ -17,7 +17,6 @@ var settings : GameSettings
 
 func _ready() -> void:
 	settings = load("res://Z - Other files/Settings Presets/normal_settings.tres")
-	
 
 
 func set_settings() -> void:

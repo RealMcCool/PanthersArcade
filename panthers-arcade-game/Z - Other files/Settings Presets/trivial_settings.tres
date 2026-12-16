@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameSettings" format=3 uid="uid://bonaagc1hlmqw"]
+
+[ext_resource type="Script" uid="uid://bjd7lv8w0gjuc" path="res://Scripts/game_settings.gd" id="1_behid"]
+
+[resource]
+script = ExtResource("1_behid")
+first_wave_enemy_count = 1
+max_enemy_count = 1
+mini_boss_every = 10
+player_speed_multiplier = 2.0
+enemy_speed_multiplier = 0.5
+rewind_length_multiplier = 2.0
+metadata/_custom_type_script = "uid://bjd7lv8w0gjuc"

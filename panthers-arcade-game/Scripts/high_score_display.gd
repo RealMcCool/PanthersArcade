@@ -10,14 +10,13 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	update_high_score()
+	update_high_score(root.save_data.high_score_list)
 	$PlayButton.grab_focus()
 
 
-func update_high_score():
+func update_high_score(score_dictionary : Dictionary[String, int]) -> void:
 	okay = true
-	list = root.save_data.high_score_list.duplicate()
-	#print(list)
+	list = score_dictionary.duplicate()
 	if(list.has("")):
 		list.erase("")
 	var maxim := 0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameSettings" format=3 uid="uid://c7bv5ci5movax"]
+
+[ext_resource type="Script" uid="uid://bjd7lv8w0gjuc" path="res://Scripts/game_settings.gd" id="1_edamm"]
+
+[resource]
+script = ExtResource("1_edamm")
+first_wave_enemy_count = 20
+max_enemy_count = 25
+mini_boss_every = 1
+player_speed_multiplier = 0.5
+enemy_speed_multiplier = 2.0
+rewind_length_multiplier = 0.5
+spawn_healing = false
+spawn_powerups = false
+metadata/_custom_type_script = "uid://bjd7lv8w0gjuc"
