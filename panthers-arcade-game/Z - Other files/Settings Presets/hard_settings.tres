@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_p4wfi")
 first_wave_enemy_count = 4
-max_enemy_count = 10
+max_enemy_count = 12
 mini_boss_every = 3
 player_speed_multiplier = 0.8
 enemy_speed_multiplier = 1.2

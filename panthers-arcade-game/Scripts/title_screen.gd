@@ -4,6 +4,7 @@ extends Control
 
 func _ready() -> void:
 	$VBoxContainer/PlayButton.grab_focus()
+	%VersionLabel.text = "Version " + ProjectSettings.get_setting_with_override("application/config/version")
 	#button_grabbed = 0
 
 

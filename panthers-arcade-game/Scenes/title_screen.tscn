@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dq13h5eq4n4aj" path="res://Scripts/title_screen.gd" id="1_title"]
 [ext_resource type="Texture2D" uid="uid://8q8un1lun4y3" path="res://Assets/Sprites/title_screen.png" id="2_p3fck"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_7i0x0"]
+font_size = 32
+
 [node name="TitleScreen" type="Control" unique_id=1574181918]
 layout_mode = 3
 anchors_preset = 15
@@ -52,7 +55,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.04, 1, 0.322, 1)
-theme_override_colors/font_hover_color = Color(0, 0.969, 1, 1)
 theme_override_font_sizes/font_size = 64
 text = "PLAY"
 
@@ -60,9 +62,23 @@ text = "PLAY"
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.306, 1)
-theme_override_colors/font_hover_color = Color(0, 0.969, 1, 1)
 theme_override_font_sizes/font_size = 64
 text = "QUIT"
+
+[node name="VersionLabel" type="Label" parent="." unique_id=216123431]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -172.0
+offset_top = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Version 1.1.0"
+label_settings = SubResource("LabelSettings_7i0x0")
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

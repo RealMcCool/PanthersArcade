@@ -24,7 +24,7 @@ var settings_descriptions : Dictionary[String, String] = {
 	"EasyPreset" : "A more relaxed experience; for beginners and those looking to practice",
 	"NormalPreset" : "The intended experience; for a balanced playthrough",
 	"HardPreset" : "A more difficult experience; for players looking to test their skills",
-	"TrivialPreset" : "The easiest possible settings; \"trivial\" is accurate",
+	"TrivialPreset" : "The easiest possible settings; the alternative name is \"baby mode\"",
 	"ImpossiblePreset" : "The hardest possible settings; good luck",
 	"" : "",
 }
