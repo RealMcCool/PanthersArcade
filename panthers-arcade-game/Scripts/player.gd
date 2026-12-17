@@ -50,6 +50,8 @@ func _ready() -> void:
 	add_to_group("player")
 	var root : Root = get_tree().get_first_node_in_group("root")
 	speed_multiplier = root.settings.player_speed_multiplier
+	if root.settings.rewind_length_multiplier <= 1.0:
+		rewind_cooldown_timer.wait_time *= root.settings.rewind_length_multiplier
 	#speed *= speed_multiplier
 	# calculate max rewind length based on physics ticks
 	max_max_rewind_length = max_rewind_length_in_seconds * Engine.physics_ticks_per_second * rewind_speed
